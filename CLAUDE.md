@@ -80,13 +80,13 @@ Môi trường Windows: Flutter 3.47.7 tại `D:\dev\flutter`, Android SDK `D:\d
 | `tool/live_test.dart` | Thử ghi thật lên kho `/api/stock` bằng code `api.dart` rồi dọn sạch: `dart run tool/live_test.dart` (mã thử `9990000000017`, tên bắt đầu "TEST - "). |
 | `test/*.dart` | Test định dạng, tô màu 90 ngày, khoá mã/tên, tìm gần đúng, bản sao kho. 6 test `invoice_test` hỏng sẵn trên Windows (lỗi xoá thư mục tạm), không liên quan. |
 | `HUONG_DAN.md` | **Cũ**: cài đặt Google Sheet + Apps Script (bản 2 trên Sheet). |
-| `BUILD_IOS.md` | Build iPhone trên Mac (nhớ chép `lib/config.dart`). |
+| `README.md` | Hướng dẫn người dùng tự cài app: iPhone từ MacBook (`bash cai_iphone.sh` — hỏi key kho lần đầu, kiểm tra key, tìm iPhone, `flutter run --release --no-resident`, in ngày hết hạn 7 ngày) và Android từ máy Windows (`cai_android.ps1` — build `--split-per-abi` để mã phiên bản 2002 khớp bản đang cài, `adb install -r`). `BUILD_IOS.md` chỉ trỏ sang README. |
 
-`flutter analyze` sạch, `flutter test` qua (trừ 6 test hoá đơn ở trên), APK arm64 ≈ 34 MB (`KhoAnDam.apk`, ký bằng cùng chứng chỉ → cài đè giữ dữ liệu trên máy). Android: `kotlin.incremental=false` trong `android/gradle.properties` (project ổ E, cache ổ D). iOS: Info.plist có `NSCameraUsageDescription`; **build cần Mac** (xem `BUILD_IOS.md`).
+`flutter analyze` sạch, `flutter test` qua (trừ 6 test hoá đơn ở trên), APK arm64 ≈ 25 MB (`KhoAnDam.apk`, **phải build `--split-per-abi`** để versionCode = 2002 như bản đang cài — build thường ra 2 và bị từ chối là hạ cấp; ký bằng cùng chứng chỉ → cài đè giữ dữ liệu trên máy). Android: `kotlin.incremental=false` trong `android/gradle.properties` (project ổ E, cache ổ D). iOS: Info.plist có `NSCameraUsageDescription`; **build cần Mac** (xem `README.md`). Samsung S24 Ultra đã cài bản mới (2026-11-29, qua gỡ lỗi Wi‑Fi).
 
 **2026-11-29 — chuyển kho sang D1**: nhập 145 date / 343 đơn vị từ Sheet (63 liên kết với phân loại web; 47 phân loại đổi tồn, 2 đổi giá, 1 phân loại "Ngừng bán" bị ẩn; date sheet để trống giá lấy giá web). Đối chiếu 145/145 dòng khớp. Sao lưu D1 trước khi nhập: `E:\babyJoy\.wrangler\backups\production-before-nhap-kho-20261129.sql`. `live_test` trên `/api/stock` qua hết (đọc theo mã ~0,1 s, ghi nhiều date ~0,2 s). Sheet `TonKho` giữ nguyên làm bản cũ, **app cũ (gọi Apps Script) không được dùng nữa**.
 
-**Chưa làm**: cài APK mới lên S24 Ultra; build iPhone trên Mac; vá trang bán lộ số lượng tồn; trang "Kho hàng" trong admin babyJoy; chức năng gắn sản phẩm kho với sản phẩm web tạo sau (22 mục "Tạo mới"). Trên CI babyJoy, E2E Chromium đang hỏng sẵn ngay trên main (nút "Lọc độ tuổi" mobile, `tests/e2e.mjs:214`), không do phần kho.
+**Chưa làm**: cài bản mới lên iPhone (MacBook cần key kho lần đầu — xem README); vá trang bán lộ số lượng tồn; trang "Kho hàng" trong admin babyJoy; chức năng gắn sản phẩm kho với sản phẩm web tạo sau (22 mục "Tạo mới"). Trên CI babyJoy, E2E Chromium đang hỏng sẵn ngay trên main (nút "Lọc độ tuổi" mobile, `tests/e2e.mjs:214`), không do phần kho.
 
 ## 5. Lịch sử
 
