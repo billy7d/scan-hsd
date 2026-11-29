@@ -169,7 +169,7 @@ class SyncStatus extends StatelessWidget {
                   child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
                 )
               : IconButton(
-                  tooltip: 'Tải lại từ sheet',
+                  tooltip: 'Tải lại từ kho',
                   icon: const Icon(Icons.refresh),
                   onPressed: () => cache.refresh().catchError((Object e) {
                     if (context.mounted) showSnack(context, e.toString(), error: true);

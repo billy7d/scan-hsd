@@ -51,7 +51,7 @@ class ProductSummary {
   String? lastDateWarning(InventoryRow r) {
     final others = rows.where((x) => x.id != r.id);
     if (others.isEmpty) {
-      return 'Đây là date cuối cùng của sản phẩm: xoá thì sản phẩm mất khỏi sheet và Dsach tồn kho, '
+      return 'Đây là date cuối cùng của sản phẩm: xoá thì sản phẩm mất khỏi kho và Dsach tồn kho, '
           'lần nhập sau phải nhập lại tên và giá.';
     }
     if (others.every((x) => x.le != r.le)) {

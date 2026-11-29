@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'api.dart';
 import 'config.dart';
 import 'entry_screen.dart';
 import 'date_parser.dart';
@@ -82,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final notConfigured = Config.scriptUrl.contains('DIEN_ID_VAO_DAY');
+    final notConfigured = Api.notConfigured;
     return Scaffold(
       appBar: AppBar(title: const Text('Kho ăn dặm'), actions: const [SyncStatus()]),
       body: ListenableBuilder(
@@ -96,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 color: Theme.of(context).colorScheme.errorContainer,
                 child: const Padding(
                   padding: EdgeInsets.all(16),
-                  child: Text('Chưa cấu hình URL Apps Script và key trong lib/config.dart — app chưa đọc/ghi được sheet.'),
+                  child: Text('Chưa cấu hình key kho trong lib/config.dart — app chưa đọc/ghi được kho.'),
                 ),
               ),
             Row(children: [

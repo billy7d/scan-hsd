@@ -8,6 +8,10 @@ class Config {
   /// Phải trùng API_KEY trong Code.gs.
   static const apiKey = 'DOI_KEY_NAY';
 
+  /// Kho trên babyJoy (D1) — thay Apps Script. Key phải trùng secret STOCK_API_KEY của Worker.
+  static const stockUrl = 'https://metraphuong.com/api/stock';
+  static const stockKey = 'DOI_KEY_NAY';
+
 
   /// Tô vàng khi còn ≤ số ngày này (đỏ = đã hết hạn).
   static const nearExpiryDays = 90;

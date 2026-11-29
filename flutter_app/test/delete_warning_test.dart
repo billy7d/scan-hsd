@@ -78,7 +78,7 @@ void main() {
       await minusToZero(tester);
 
       expect(find.text('Hết date này'), findsOneWidget);
-      expect(find.textContaining('còn 0. Xoá dòng này khỏi sheet?'), findsOneWidget);
+      expect(find.textContaining('còn 0. Xoá dòng này khỏi kho?'), findsOneWidget);
       expect(find.textContaining('date cuối cùng của sản phẩm'), findsOneWidget);
       expect(find.textContaining('vẫn hiện trong danh sách với số lượng 0'), findsOneWidget);
       expect(find.text('Giữ lại'), findsOneWidget);

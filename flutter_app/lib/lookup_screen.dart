@@ -171,11 +171,11 @@ class _ProductScreenState extends State<ProductScreen> {
       final res = await Api.lookup(_barcode);
       if (!mounted) return;
       final changed = _cache.applyLookup(_barcode, res);
-      if (announce && changed && hadCache && res.found) showSnack(context, 'Đã cập nhật từ sheet');
+      if (announce && changed && hadCache && res.found) showSnack(context, 'Đã cập nhật từ kho');
     } on ApiException catch (e) {
       if (!mounted) return;
       if (hadCache) {
-        showSnack(context, 'Không kiểm tra được với sheet — đang hiện dữ liệu trên máy');
+        showSnack(context, 'Không kiểm tra được với kho — đang hiện dữ liệu trên máy');
       } else {
         setState(() => _error = e.toString());
       }
@@ -462,7 +462,7 @@ class _LotCardState extends State<LotCard> {
   }
 
   Future<void> _askDeleteEmpty() async {
-    final message = _deleteMessage('Date ${formatIsoVn(r.hsd)} còn 0. Xoá dòng này khỏi sheet?',
+    final message = _deleteMessage('Date ${formatIsoVn(r.hsd)} còn 0. Xoá dòng này khỏi kho?',
         keepHint: '\n\nChọn "Giữ lại" để vẫn hiện trong danh sách với số lượng 0.');
     final del = await confirmDialog(context, 'Hết date này', message, confirm: 'Xoá', cancel: 'Giữ lại');
     if (del && mounted) await _delete(ask: false);
@@ -475,7 +475,7 @@ class _LotCardState extends State<LotCard> {
   }
 
   Future<void> _delete({bool ask = true}) async {
-    if (ask && !await confirmDialog(context, 'Xoá date', _deleteMessage('Xoá date ${formatIsoVn(r.hsd)} (${r.qty}) khỏi sheet?'), confirm: 'Xoá')) {
+    if (ask && !await confirmDialog(context, 'Xoá date', _deleteMessage('Xoá date ${formatIsoVn(r.hsd)} (${r.qty}) khỏi kho?'), confirm: 'Xoá')) {
       return;
     }
     try {

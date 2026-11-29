@@ -1,4 +1,4 @@
-// Gọi Google Apps Script Web App (apps_script/Code.gs).
+// Gọi API kho trên babyJoy (`/api/stock`, workers/stock.ts) — cùng cách gọi với Apps Script cũ (apps_script/Code.gs).
 
 import 'dart:convert';
 
@@ -57,50 +57,48 @@ class Api {
   static http.Client client = http.Client();
   static const _timeout = Duration(seconds: 30);
 
-  static Uri get _base => Uri.parse(Config.scriptUrl);
+  static Uri get _base => Uri.parse(Config.stockUrl);
+
+  /// Chưa điền key thật vào lib/config.dart.
+  static bool get notConfigured => Config.stockKey.isEmpty || Config.stockKey == 'DOI_KEY_NAY';
+
+  static Map<String, String> get _headers => {'x-stock-key': Config.stockKey};
 
   static Future<Map<String, dynamic>> _get(Map<String, String> params) async {
-    final uri = _base.replace(queryParameters: {...params, 'key': Config.apiKey});
-    return _decode(await _send(() => client.get(uri)));
+    final uri = _base.replace(queryParameters: params);
+    return _decode(await _send(() => client.get(uri, headers: _headers)));
   }
 
-  /// Apps Script trả 302 sau POST; phải tự theo redirect bằng GET để lấy kết quả.
   static Future<Map<String, dynamic>> _post(Map<String, dynamic> body) async {
-    final res = await _send(() async {
-      final req = http.Request('POST', _base)
-        ..followRedirects = false
-        ..headers['Content-Type'] = 'text/plain;charset=utf-8'
-        ..body = jsonEncode({...body, 'key': Config.apiKey});
-      final first = await http.Response.fromStream(await client.send(req));
-      final location = first.headers['location'];
-      if ((first.statusCode == 302 || first.statusCode == 303) && location != null) {
-        return client.get(Uri.parse(location));
-      }
-      return first;
-    });
+    final res = await _send(() => client.post(
+          _base,
+          headers: {..._headers, 'Content-Type': 'application/json; charset=utf-8'},
+          body: jsonEncode(body),
+        ));
     return _decode(res);
   }
 
   static Future<http.Response> _send(Future<http.Response> Function() fn) async {
-    if (Config.scriptUrl.contains('DIEN_ID_VAO_DAY')) {
-      throw ApiException('Chưa cấu hình URL Apps Script trong lib/config.dart');
-    }
+    if (notConfigured) throw ApiException('Chưa cấu hình key kho trong lib/config.dart');
     try {
       return await fn().timeout(_timeout);
     } catch (_) {
-      throw ApiException('Không kết nối được Google Sheet — kiểm tra mạng rồi thử lại');
+      throw ApiException('Không kết nối được máy chủ kho — kiểm tra mạng rồi thử lại');
     }
   }
 
   static Map<String, dynamic> _decode(http.Response res) {
-    if (res.statusCode != 200) throw ApiException('Lỗi máy chủ (${res.statusCode})');
-    final Map<String, dynamic> j;
+    Map<String, dynamic>? j;
     try {
       j = Map<String, dynamic>.from(jsonDecode(utf8.decode(res.bodyBytes)) as Map);
     } catch (_) {
-      throw ApiException('Phản hồi không hợp lệ — kiểm tra URL và quyền truy cập Web App');
+      j = null;
     }
-    if (j['ok'] != true) throw ApiException(j['error']?.toString() ?? 'Lỗi không rõ');
+    // Máy chủ kho trả {ok:false, error} kèm cả lỗi key (401) và lỗi máy chủ (5xx): hiện đúng câu báo lỗi.
+    if (j == null) {
+      throw ApiException(res.statusCode == 200 ? 'Phản hồi không hợp lệ từ máy chủ kho' : 'Lỗi máy chủ (${res.statusCode})');
+    }
+    if (j['ok'] != true) throw ApiException(j['error']?.toString() ?? 'Lỗi máy chủ (${res.statusCode})');
     return j;
   }
 

@@ -48,7 +48,7 @@ class _StockListScreenState extends State<StockListScreen> {
                 child: lines.isEmpty
                     ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
                         const SizedBox(height: 48),
-                        Center(child: Text(_cache.refreshing ? 'Đang tải từ sheet…' : 'Chưa có sản phẩm')),
+                        Center(child: Text(_cache.refreshing ? 'Đang tải từ kho…' : 'Chưa có sản phẩm')),
                       ])
                     : ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(),

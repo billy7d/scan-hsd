@@ -91,7 +91,7 @@ class _EntryScreenState extends State<EntryScreen> {
       _cache.applyLookup(_barcode, res);
       if (res.found && _known == null) _fill(_cache.byBarcode(_barcode)?.product ?? res.product!);
     } on ApiException catch (e) {
-      if (mounted && _known == null) showSnack(context, 'Không kiểm tra được với sheet: $e', error: true);
+      if (mounted && _known == null) showSnack(context, 'Không kiểm tra được với kho: $e', error: true);
     } finally {
       if (mounted) setState(() => _loading = false);
     }

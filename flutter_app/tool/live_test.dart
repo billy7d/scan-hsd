@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
-// Thử ghi thật lên Google Sheet bằng chính code api.dart của app, rồi dọn sạch dòng thử.
-// Chạy: dart run tool/live_test.dart   (cần lib/config.dart có URL + key thật, Code.gs bản 6 cột đã Deploy)
+// Thử ghi thật lên kho (babyJoy /api/stock) bằng chính code api.dart của app, rồi dọn sạch dòng thử.
+// Chạy: dart run tool/live_test.dart   (cần lib/config.dart có stockUrl + stockKey thật, Worker đã deploy /api/stock)
 
 import 'package:kho_an_dam_app/api.dart';
 import 'package:kho_an_dam_app/models.dart';
