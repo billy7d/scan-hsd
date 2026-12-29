@@ -1,0 +1,12 @@
+# Sao chép thành `.dev.vars` (đã có trong .gitignore — không đưa key thật lên git)
+STOCK_API_URL=https://metraphuong.com/api/stock
+STOCK_API_KEY=DOI_KEY_NAY
+
+# Cloudflare Zero Trust Access (bắt buộc trên production)
+CF_ACCESS_TEAM_DOMAIN=your-team.cloudflareaccess.com
+CF_ACCESS_AUD=your-application-audience-tag
+# Tuỳ chọn: giới hạn danh sách email được phép (phân tách bằng dấu phẩy)
+ALLOWED_EMAILS=
+
+# CHỈ đặt =1 khi chạy cục bộ trên localhost/127.0.0.1 (KHÔNG đặt trên production)
+ALLOW_LOCAL_DEV=1

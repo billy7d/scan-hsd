@@ -25,3 +25,9 @@ node_modules/
 # File build / gói chuyển máy (gói zip có chứa key)
 *.apk
 *.zip
+
+# WebApp (PWA)
+web_app/.dev.vars
+web_app/dist/
+web_app/.wrangler/
+web_app/public/wasm/

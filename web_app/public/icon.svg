@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2E7D32"/>
+  <rect x="88" y="136" width="336" height="240" rx="28" fill="#FFFFFF"/>
+  <g fill="#2E7D32">
+    <rect x="128" y="176" width="18" height="128" rx="4"/>
+    <rect x="158" y="176" width="10" height="128" rx="3"/>
+    <rect x="180" y="176" width="26" height="128" rx="4"/>
+    <rect x="218" y="176" width="12" height="128" rx="3"/>
+    <rect x="242" y="176" width="22" height="128" rx="4"/>
+    <rect x="276" y="176" width="10" height="128" rx="3"/>
+    <rect x="298" y="176" width="28" height="128" rx="4"/>
+    <rect x="338" y="176" width="12" height="128" rx="3"/>
+    <rect x="362" y="176" width="22" height="128" rx="4"/>
+  </g>
+  <rect x="114" y="236" width="284" height="8" rx="4" fill="#D32F2F"/>
+  <text x="256" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" text-anchor="middle" fill="#1B5E20">KHO</text>
+</svg>
