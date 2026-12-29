@@ -9,6 +9,7 @@
     "prebuild": "npm run sync-wasm",
     "dev": "vite",
     "build": "vite build",
+    "deploy": "npm run sync-wasm && cf deploy",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.functions.json --noEmit",
     "test": "node --test tests/*.test.ts"
   },
@@ -16,8 +17,10 @@
     "zxing-wasm": "^2.2.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@cloudflare/workers-types": "^4.20250501.0",
+    "cf": "^1.4.0",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^8.4.6"
   }
 }

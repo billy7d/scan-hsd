@@ -30,4 +30,5 @@ node_modules/
 web_app/.dev.vars
 web_app/dist/
 web_app/.wrangler/
+web_app/.cloudflare/
 web_app/public/wasm/

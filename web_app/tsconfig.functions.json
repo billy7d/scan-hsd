@@ -14,5 +14,5 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["functions/**/*.ts"]
+  "include": ["functions/**/*.ts", "worker/**/*.ts"]
 }
